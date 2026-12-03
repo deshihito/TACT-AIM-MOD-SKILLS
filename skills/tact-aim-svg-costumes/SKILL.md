@@ -5,26 +5,10 @@ description: TACT-AIM 系 MOD の SVG イラスト（コスチューム）を作
 
 # TACT-AIM 系 MOD の SVG コスチュームの流儀
 
-<<<<<<< HEAD
-対象: `TACT-AIM-MYTHOLOGY`（本命）と `TACT-AIM-MOD` の全コスチューム。
-見た目の判断は作者のもの。作者の作風指示には即従い、却下された方向は繰り返さない。
-コンテンツ追加の総合手順は `tact-aim-add-content`。
-
-## 登録は2箇所必須
-
-- `src/distilled/Pen_All/assets.ts` のコスチューム表 と `tools/mythology-costumes.json`
-  （detranspile フックが sb3 へ注入）。
-- 片方だけだと TS では出るが sb3 に入らない（逆も同じ）。
-- 生成は `tools/make_new_costumes.py`（キャラ・武器）と
-  `tools/make_mythic_skins.py`（神話 ++）に処理を足すのが既存の作り。
-  ジェネレータの挿入は複数パス化されているので、新規コスチュームを
-  同回の別コスチュームのアンカーにできる。
-=======
 対象は MYTHOLOGY / MOD の全コスチューム。見た目の判断は作者のもの。
 作者の作風指示には即従い、却下された方向は繰り返さない。
 登録の規則（2箇所必須・3系統・連続ブロック・必須セット）は
 naming-and-costumes.md が正で、ここでは「作り方」に集中する。
->>>>>>> b99935b (スキル構造最適化: 親をルーター化し references/ へ分離、検証器 scripts/ を新設)
 
 ## 顔の向き（最重要）
 
