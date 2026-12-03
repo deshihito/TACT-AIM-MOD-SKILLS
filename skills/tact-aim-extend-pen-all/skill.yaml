@@ -1,0 +1,5 @@
+name: tact_aim_extend_pen_all
+title: Extend Pen_All logic in TACT-AIM MODs
+description: Patterns for adding logic to Pen_All (TS) in TACT-AIM MODs: the inheritance chain, a 9-type hook catalog (A-I) from real distilled structures, where state lives (Pen fields / G), and measured detranspile constraints including how unregistered methods silently vanish.
+category: Work and knowledge
+include_in_prompt: false

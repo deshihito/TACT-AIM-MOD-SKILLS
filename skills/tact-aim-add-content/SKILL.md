@@ -25,8 +25,11 @@ distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 |---|---|
 | メイン武器 | `tact-aim-add-weapon` |
 | サブ・アイテム・設置物・ガード | `tact-aim-add-item` |
+| 弾（単体） | `tact-aim-add-bullet` |
+| バフ / デバフ | `tact-aim-add-buff` |
 | キャラ | `tact-aim-add-character` |
-| 新概念・新システム・バフ・NPC/モード | `tact-aim-add-concept` |
+| Pen_All へのロジック差し込み | `tact-aim-extend-pen-all` |
+| 新概念・新システム・NPC/モード | `tact-aim-add-concept` |
 | SVG / コスチューム | `tact-aim-svg-costumes` |
 | sb3 検証・往復・ダイジェスト | `tact-aim-sb3-round-trip` |
 
@@ -36,6 +39,7 @@ distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 |---|---|
 | [references/records.md](references/records.md) | リストへデータを追加・変更する前（レコード形式の正） |
 | [references/bullet-program.md](references/bullet-program.md) | 弾プログラムを書く・op を足すとき |
+| [references/vocabularies.md](references/vocabularies.md) | 種別・create_type・コスチューム接頭辞の語彙を引くとき |
 | [references/naming-and-costumes.md](references/naming-and-costumes.md) | 名前を付ける/変える、コスチュームを登録するとき |
 | [references/constraints.md](references/constraints.md) | TS にロジックを書く前、新概念の設計前（制約表） |
 | [references/investigation-and-tools.md](references/investigation-and-tools.md) | 着手時の調査計画、sb3 を直接触るとき |
@@ -48,8 +52,10 @@ distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 2. **順序は データ → ロジックフック → コスチューム → テスト → sb3 再生成 → push。**
 3. **仕様の数値・デザインは作者が決める。** 未指定は仮置きとして実装し、
    報告で「仮置き」と明示する。勝手に確定しない。
-4. **名前は完全一致、登録は2箇所、制約は表で確認**（→ naming-and-costumes.md /
-   constraints.md）。逸話ではなく規則として適用する。
+4. **名前の解決先は経路ごとに決まる**（idx10=プログラム名、idx12=発射音名。
+   → naming-and-costumes.md）。登録先は対象 repo の実物で確認する
+   （distilled は assets.ts のみ、MOD repo のマニフェストは別扱い）。
+   制約は表で確認する（→ constraints.md）。逸話ではなく規則として適用する。
 5. **クラウド申告は信用しない。** 新規の同期・判定は受信側クランプと整合チェックを
    既定にする（→ constraints.md の信頼境界）。
 6. GitHub 書き込みは集約: 実装と検証を全部終えてから commit / push は各1回。

@@ -1,0 +1,5 @@
+name: tact_aim_add_buff
+title: Add a new buff/debuff to TACT-AIM MODs
+description: Procedure for adding a buff or debuff to TACT-AIM MODs: the 20-field Buff record layout, effect slots 1-14 with implementation readings, the three merge types (additive/flag/minimum), Put buff routes, expiry chaining, and the ^ icon.
+category: Work and knowledge
+include_in_prompt: false

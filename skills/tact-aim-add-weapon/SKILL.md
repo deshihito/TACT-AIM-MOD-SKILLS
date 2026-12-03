@@ -29,15 +29,19 @@ description: TACT-AIM 系 MOD へ新しいメイン武器を追加するとき�
 ## 2. データ（形式は親 references/records.md と bullet-program.md）
 
 1. Item_list に14フィールド追加。特に:
-   - idx10: 武器名依存の処理を持つなら自名必須（規則は naming-and-costumes.md）。
+   - idx10 は**弾プログラム名**。自名でなくてよい（既存16件が別名を指す）が、
+     Bullet_name / プログラムとして解決できる名前であることを確認する
+     （ガード系等の例外は naming-and-costumes.md）。
    - idx6=`"1"` がスコープ旗、idx5 がスコープ係数。スコープ中はカメラが
      マウス×係数へ寄り、ズームが距離連動する。
-   - idx11 の挙動文字列で既存の特殊処理（マズル・煙等）を流用できる。
-     レコード名 = アイテム名になるため、引くプログラムは自名のものになる。
+   - idx11（create_type）の語彙で既存の特殊処理（マズル・煙等）を流用できる。
+     語彙と判定順は references/vocabularies.md。撃たれるプログラムは
+     レコード名ではなく **idx10** で決まる。
 2. English_weapon_name に1件追加（件数一致は check-records / check-names で検証）。
 3. Bullet_list にプログラム追加。アリティと生成物の言及順序は
    bullet-program.md の規則に従い、`check-bullet-program` で検証する。
-4. Pen_All の Bullet_name 末尾に弾名を追加（分割版は `src/distilled/Pen_All/state.ts`）。
+   登録（Bullet_name）は Set_val が起動時に自動構築するため手動追加は不要。
+   手順の詳細は tact-aim-add-bullet。
 
 ## 3. 特殊挙動の型
 
@@ -51,6 +55,10 @@ description: TACT-AIM 系 MOD へ新しいメイン武器を追加するとき�
 - **タイマーは設定経路1箇所だけ。** Shot_create と Player_shot の両方で同じ
   タイマーを立てると発射のたびにリフレッシュされ実質無期限になる。
   時間で解除される挙動は、タイマー設定を突入の1箇所だけに置く。
+- **発射経路は非対称**: 自機の Shot__c（combat.ts:9）は音量・連番・残弾消費・
+  My_shot 記録だけで**弾を生成しない**。生成はクラウド受信側
+  Load_cloud_data（cloud.ts:390-394）→ Player_shot → Shot_create でのみ起きる。
+  テストで発射を検証するときは受信側の経路で駆動する。
 - **create_type と弾名は別物**: Shot_create の分岐は create_type のキーワード
   （普通 / 設置 / 中央 / 魔法 / ガード等）で決まる。アイテムに無い弾を撃つときは
   Shot_create(弾名, "普通", dir) とし、生成された末尾レコードを必要なら移動する。
@@ -59,10 +67,11 @@ description: TACT-AIM 系 MOD へ新しいメイン武器を追加するとき�
 
 ## 4. 発射音・コスチューム
 
-- 発射音は idx12（弾名）と同名のサウンド。無いと無音。新規合成音は
-  manifest に `"sound": true` で登録する。
-- コスチュームは held / @ / * の3種＋弾の `:名前`。`*` の連続ブロック規則と
-  登録2箇所は naming-and-costumes.md、作り方は tact-aim-svg-costumes。
+- 発射音は idx12（**発射音名**）と同名のサウンド（PEN_ALL_SOUNDS 登録名）。
+  無いと無音。登録は naming-and-costumes.md（MOD repo のマニフェストに
+  `"sound": true` を使うかどうかは対象 repo の仕組みに従う）。
+- コスチュームは held / @ / * の3種＋弾の `:名前`（任意）。`*` の連続ブロック規則と
+  登録箇所は naming-and-costumes.md、作り方は tact-aim-svg-costumes。
 
 ## 5. テスト
 

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // check-bullet-program: Bullet_list arity (esp. Length=8) + spawn-mention ordering.
 // Usage: node check-bullet-program.mjs <mod-repo>
+// ARITY is the measured table from distilled Bullet_action (Set_bullet_val counts,
+// combat.ts). Mine stamp is 2 (not 3); there is NO "Mouse homing" op in the runtime.
 import { loadList, penSList, loadPenAll, splitTerminated, report } from './lib.mjs';
 const repo = process.argv[2] || '.';
 const errors = [], warnings = [];
-export const ARITY = { 'Step':1,'Search first':2,'Homing':2,'Mouse homing':2,'CS val':3,'IF':3,'Stamp':3,'Mine stamp':3,'Screen stamp':3,'Sword damage':4,'Delete':6,'Break wall':6,'Create':7,'Length':8,'Damage':9,'Guard':8 };
+export const ARITY = { 'Step':1,'Roll step':1,'Search first':2,'Homing':2,'Team homing':2,'Roll homing':2,'Distance IF':2,'IF':3,'ELSE':0,'IF END':0,'Hit IF':0,'CS val':3,'Sound':1,'Draw bullet':3,'Stamp':3,'Team stamp':3,'Screen stamp':3,'Mine stamp':2,'Color':1,'Bush':1,'Set position':2,'Set length':2,'Round slide':3,'Draw laser':4,'Laser':6,'Sword damage':4,'Damage':9,'Delete':6,'Break wall':6,'Create':7,'Length':8,'Guard':8,'Put buff':3,'Put buff+':5,'Skill point':1,'Shield':1,'Auto heal':1 };
 const SPAWN_OPS = { 'Length': [2,8], 'Delete': [1,6], 'Create': [1,7] }; // arg ranges that hold spawn names
 
 const flat = loadList(repo, 'Bullet_list.ts');

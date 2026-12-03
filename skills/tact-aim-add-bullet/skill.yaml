@@ -1,0 +1,5 @@
+name: tact_aim_add_bullet
+title: Add a new bullet program to TACT-AIM MODs
+description: Procedure for adding a standalone bullet (Bullet_list program) to TACT-AIM MODs: full op arity table, program type catalog, automatic registration via Set_val, the mandatory spawn path, and definition-order rules.
+category: Work and knowledge
+include_in_prompt: false

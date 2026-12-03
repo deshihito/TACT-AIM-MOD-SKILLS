@@ -23,7 +23,7 @@ description: TACT-AIM 系 MOD へ新しい概念・システム（スーパー�
   規模が変わるので作者の判断事項として切り分ける。
 - **detranspile 制約**（新規手順不可、compare 形、Math.min 不可 等）は
   constraints.md の表が正。設計段階でこの表を通らない案は作らない。
-- **秒はフレーム数**（30fps換算）。project.json 5MB 上限への対処も constraints.md。
+- **秒はフレーム数**（34fps換算、FPS_temp）。project.json 5MB 上限への対処も constraints.md。
 
 ## 2. 新システムの置き場所の流儀
 
@@ -36,8 +36,10 @@ description: TACT-AIM 系 MOD へ新しい概念・システム（スーパー�
   「残りフレーム数 + 表示内容」の変数で持つ。
 - **タイマーは設定経路1箇所だけ**（add-weapon の規則と同じ）。
 
-## 3. スーパースキル型（個別定義方式）
+## 3. スーパースキル型（MOD 側の仕組み。distilled には無い）
 
+- SUPER_EFFECTS は distilled（16.9）に存在しない。以下は MOD repo 側の
+  設計方針として扱い、実装の根拠は対象 repo で直接確認すること。
 - 紐づけ方式ではなく**スキルごとに個別定義**するのが作者の方針
   （内容もカットインも別々に作るため）。
 - 定義表は Pen_All 冒頭の SUPER_EFFECTS（Skill_2 と同じ15フィールド形式:
@@ -57,9 +59,10 @@ description: TACT-AIM 系 MOD へ新しい概念・システム（スーパー�
 
 ## 5. バフの追加
 
-- Buff 表と Buff_name は**位置で対応**（records.md）。新規バフは名前件数にあたる
-  位置へ挿入し、名前側にも同じ位置に足す。末尾追加は対応がずれる。
-- バフアイコン `^<バフ名>` が必須（naming-and-costumes.md）。
+- 手順・効果スロット・合成型の正は **tact-aim-add-buff**。
+- Buff 表へ20要素追加し、Buff_name 側にも同じ位置に名前を足す（安全側の
+  既定。distilled では起動時に表から再構築されるが、MOD 側が静的リストを
+  正とする可能性に備える）。バフアイコン `^<バフ名>` が必須。
 - 持続は Put_buff の第2引数（フレーム数）。
 
 ## 6. ロビー NPC / 新モードの追加
