@@ -3,58 +3,53 @@
 TACT-AIM 系 MOD（`TACT-AIM-MOD` / `TACT-AIM-MYTHOLOGY` など）にコンテンツを
 追加するための、エージェント向けスキル集です。
 
-新武器・新アイテム・新キャラ・新概念（新システム）を追加するときの
-**流儀（どう作るか）**、**追加時に必要な確認項目**、**SVG イラスト（コスチューム）を
-作るときの流儀**、そして **sb3 の往復検証ゲート** を、実際に MOD を作る中で
-踏んだ事故と実測に基づいてスキル化してあります。
+2026-12-03 に構造最適化済み: 親スキルはルーター化し、詳細は references/ に
+分離、事故談は「規則 + 壊れ方 + 自動チェック」に変換、データ整合の確認は
+`scripts/` の検証器に移しました。
 
-原作は uk-400 の Scratch 作品「TACT-AIM 16.8」（project 831274817）です。
-蒸留版（原作の純粋な TS 移植）は `TACT-AIM-distilled`、MOD はそちらには入れず
-MOD 側レポで行うのが原則です。
+原作は uk-400 の Scratch 作品「TACT-AIM 16.8」（project 831274817）。
+蒸留版（原作の純粋な TS 移植）には MOD の追加を入れず、MOD 側レポで行うのが原則です。
 
-## スキル一覧
+## 構成
 
-| スキル | 内容 |
+| パス | 内容 |
 |---|---|
-| [tact-aim-add-content](skills/tact-aim-add-content/SKILL.md) | 総合手順。追加の種類によらない全体の流れ、検証ゲート、落とし穴一覧、State E〜I の教訓 |
-| [tact-aim-add-weapon](skills/tact-aim-add-weapon/SKILL.md) | 新武器（メイン武器）の追加: Item_list / Bullet_list、反動、連鎖・特殊挙動、ショップカード |
-| [tact-aim-add-item](skills/tact-aim-add-item/SKILL.md) | 新アイテム（サブ武器・設置物・ガード系）の追加: チャージ経済、ガード、起爆信号、派生（ライト版） |
-| [tact-aim-add-character](skills/tact-aim-add-character/SKILL.md) | 新キャラの追加: Character_2 / Character_tree、ツリー連結、起動時上書きの罠、バナー |
-| [tact-aim-add-concept](skills/tact-aim-add-concept/SKILL.md) | 新概念・新システムの追加: スーパースキル、スキン段階、バフ、NPC/モード、クラウド形式の制約 |
-| [tact-aim-svg-costumes](skills/tact-aim-svg-costumes/SKILL.md) | SVG イラスト / コスチュームの流儀: 顔の向き、原作パレット、キャンバスと回転中心、登録2箇所 |
-| [tact-aim-sb3-round-trip](skills/tact-aim-sb3-round-trip/SKILL.md) | sb3 往復検証: 構造検証 0 件、ダイジェスト、TurboWarp IR エラーの切り分け |
-
-共通の確認項目だけをすぐ見たいときは
-[checklists/add-content-checklist.md](checklists/add-content-checklist.md) をどうぞ。
+| [skills/tact-aim-add-content](skills/tact-aim-add-content/SKILL.md) | ルーター: 形態判定（TurboWarp sb3直接 / Coding TS）、種類別振り分け、不変原則、共通検証ゲート |
+| [skills/tact-aim-add-content/references/](skills/tact-aim-add-content/references/) | 詳細の正: records（レコード形式表）/ bullet-program（弾プログラム文法）/ naming-and-costumes（名前一致と登録）/ constraints（detranspile・クラウド・容量の制約表）/ investigation-and-tools（tact CLI・構造化データ・ID空間衝突） |
+| [skills/tact-aim-add-weapon](skills/tact-aim-add-weapon/SKILL.md) | メイン武器: バランス設計ゲート、データ追加、反動・連鎖、発射音 |
+| [skills/tact-aim-add-item](skills/tact-aim-add-item/SKILL.md) | サブ・アイテム: チャージ経済、設置・起爆信号、ガード、特殊武器モード、派生版、ワープ |
+| [skills/tact-aim-add-character](skills/tact-aim-add-character/SKILL.md) | キャラ: レコード追加、ツリー連結、起動時上書きとの衝突、バナー、神話スキン |
+| [skills/tact-aim-add-concept](skills/tact-aim-add-concept/SKILL.md) | 新概念・新システム: クラウド信頼境界、スーパー、スキン段階、バフ、NPC/モード |
+| [skills/tact-aim-svg-costumes](skills/tact-aim-svg-costumes/SKILL.md) | SVG の作り方: 顔の向き、原作パレット、同一キャンバス/回転中心、プレビュー |
+| [skills/tact-aim-sb3-round-trip](skills/tact-aim-sb3-round-trip/SKILL.md) | sb3 往復検証: 構造検証0件、ダイジェスト再基準化、IRエラーと ID 空間衝突の切り分け |
+| [scripts/](scripts/README.md) | 静的検証器4種（check-records / check-names / check-bullet-program / check-costumes）+ fixture 自己テスト |
+| [checklists/add-content-checklist.md](checklists/add-content-checklist.md) | push 前の一覧確認（コマンド付き） |
 
 ## 使い方
 
 各スキルは `SKILL.md`（YAML frontmatter の `name` / `description` ＋本文）と
-`skill.yaml` の組です。使っているエージェントのスキル置き場
-（例: `~/workspace/custom-skills/` や `~/.claude/skills/`）へ、
-フォルダごとコピーして使ってください。
+`skill.yaml` の組です。使っているエージェントのスキル置き場へフォルダごと
+コピーして使ってください。親スキルの references/ と scripts/ は相対参照される
+ため、スキル集全体を一緒に置くのが前提です。
 
 ```
-cp -r skills/tact-aim-add-weapon <your-skills-dir>/
+cp -r skills/tact-aim-* <your-skills-dir>/
 ```
 
 ## 大原則（全スキル共通）
 
-1. **仕組みを実測で確認してから触る。** レコード形式・連結規則・フック位置は
-   推測で書かず、既存データとコードから実測する。
+1. **実測してから触る。** ただし再実測の前に TACT-AIM-BOT の構造化データ
+   （全51リストの意味スキーマ）を引く。食い違ったら実物を正にする。
 2. **順番は データ → ロジックフック → コスチューム → テスト → sb3 再生成 → push。**
-3. **仕様の数値・デザイン判断は作者（人間）が決める。** 未指定の値は仮置きとして
-   実装し、報告で「仮置き」と明示する。勝手に確定しない。
-4. **検証ゲートを全部通して初めて push。** `npm test` 全合格、起動ダイジェストの
-   再基準化（新旧の全比較で差分が追加由来だけであることの確認）、
-   `detranspile:check-distilled`、sb3 構造検証 0 件、往復検証 PASS。
+3. **仕様の数値・デザイン判断は作者（人間）が決める。** 未指定は仮置きとして
+   実装し、報告で「仮置き」と明示する。
+4. **検証はコマンドで落とす。** データ整合は scripts/ の検証器、sb3 は
+   構造検証0件と往復 PASS、検証全体は tact CLI の verify/build に寄せる。
 5. **蒸留版（原作の純粋コピー）には MOD の追加を入れない。**
+6. **クラウド申告は信用しない。** 新規の同期・判定は受信側クランプと整合チェックを既定にする。
 
 ## ライセンス
 
-CC BY-SA 2.0（[LICENSE](LICENSE)）。
-
-これは Scratch 作品のライセンスです。Scratch に公開された作品は Scratch の
-利用規約により原則 CC BY-SA 2.0 となり、原作「TACT-AIM 16.8」も同ライセンスです。
-改変物を配布する場合は、原作者クレジットの表示と、同ライセンスでの継承が必要です。
+CC BY-SA 2.0（[LICENSE](LICENSE)）。原作「TACT-AIM 16.8」も同ライセンスです。
+改変物を配布する場合は原作者クレジットの表示と同ライセンスでの継承が必要です。
 詳細は [NOTICE.md](NOTICE.md) を参照してください。

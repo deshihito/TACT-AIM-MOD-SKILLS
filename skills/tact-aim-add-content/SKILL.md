@@ -1,31 +1,25 @@
 ---
 name: tact-aim-add-content
-description: TACT-AIM 系 MOD（TACT-AIM-MOD / TACT-AIM-MYTHOLOGY）へ新武器・新アイテム・新キャラ・新概念を追加するときの総合手順。データレコード形式、ロジックフック、コスチューム、テスト、起動ダイジェスト再基準化、sb3 再生成ゲート、落とし穴をまとめた親スキル。個別の詳細は tact-aim-add-weapon / tact-aim-add-item / tact-aim-add-character / tact-aim-add-concept / tact-aim-svg-costumes / tact-aim-sb3-round-trip を参照。
+description: TACT-AIM 系 MOD（TACT-AIM-MOD / TACT-AIM-MYTHOLOGY）へ新武器・新アイテム・新キャラ・新概念を追加するときのルーター。対象形態（TurboWarp sb3直接 / Coding TS）の判定、種類別スキルへの振り分け、共通の不変原則と検証ゲートだけを持つ。詳細手順は references/ と種類別スキルにある。
 ---
 
-# TACT-AIM 系 MOD へコンテンツを追加する（総合）
+# TACT-AIM 系 MOD へコンテンツを追加する（ルーター）
 
-> このスキルは親スキルです。種類別の詳細スキル:
-> 武器は `tact-aim-add-weapon`、サブ/アイテムは `tact-aim-add-item`、
-> キャラは `tact-aim-add-character`、新概念・新システムは `tact-aim-add-concept`、
-> SVG は `tact-aim-svg-costumes`、sb3 検証は `tact-aim-sb3-round-trip`。
-> push 前の一覧確認は `checklists/add-content-checklist.md`。
-
-
+このスキルは入口だけを持つ。詳細をここで再掲しない。
 対象: `deshihito/TACT-AIM-MYTHOLOGY`（本命）と `deshihito/TACT-AIM-MOD`。
-ローカル clone は `~/workspace/TACT-AIM-MYTHOLOGY`。distilled（原作の純粋コピー）には
-MOD 用の追加を入れない。仕様の数値・デザイン判断はユーザーが決める。未指定の値は
-仮置きとして実装し、報告で「仮置き」と明示する。
+distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 
-## 全体の流れ（追加の種類によらない）
+## 1. 形態（mode）を判定する
 
-1. 仕組みを実測で確認してから触る（下記の各手順の「調査」を省略しない）。
-2. データ → ロジックフック → コスチューム → テスト → sb3 再生成 → push の順。
-3. GitHub 書き込みは集約: 実装と検証を全部終えてから commit/push は各 1 回。
-4. `MYTHOLOGY_NOTES.md`（MOD 側の共有ノート）に結果を残す。
+| 成果物 | mode | 使う経路 |
+|---|---|---|
+| .sb3 単体（git/npm/TS なし） | TurboWarp | tact CLI の sb3 直接編集（クローン方式）。ロジックフックは扱わない |
+| TS リポジトリ | Coding | データ → フック → コスチューム → テスト → sb3 再生成 |
 
-## 検証ゲート（全て通過して初めて push）
+判定材料と tact CLI の詳細: [references/investigation-and-tools.md](references/investigation-and-tools.md)
+（着手時に必ず読む）。AI が sb3 を触るのは tact-core 経由だけ。
 
+<<<<<<< HEAD
 - `npm test` 全合格。テストは `dist/` を import するので、TS を編集したら
   個別テストの前に必ず `npx tsc` を先に回す。
 - 起動ダイジェストが変わるのは正常（データ追加で変わる）。再基準化の手順:
@@ -46,55 +40,45 @@ MOD 用の追加を入れない。仕様の数値・デザイン判断はユー�
   成果物を `~/workspace/TACT-AIM-MYTHOLOGY.sb3` へコピーし、`out/` は消す。
 - sb3 の中身を直接確認する: 新コスチュームの存在、マニフェスト全アセットの同梱、
   ステージリストの長さ、クラウド変数が CLOUD1〜10 のみ。
+=======
+## 2. 種類別に振り分ける
+>>>>>>> b99935b (スキル構造最適化: 親をルーター化し references/ へ分離、検証器 scripts/ を新設)
 
-## キャラ追加の手順
+| 追加するもの | スキル |
+|---|---|
+| メイン武器 | `tact-aim-add-weapon` |
+| サブ・アイテム・設置物・ガード | `tact-aim-add-item` |
+| キャラ | `tact-aim-add-character` |
+| 新概念・新システム・バフ・NPC/モード | `tact-aim-add-concept` |
+| SVG / コスチューム | `tact-aim-svg-costumes` |
+| sb3 検証・往復・ダイジェスト | `tact-aim-sb3-round-trip` |
 
-調査で確定させるもの: `Character_2` / `Character_tree` のレコード形式、
-`G.Character`（0 始まりレコードオフセット）の使われ方、ダメージ決済の位置。
+## 3. references の読み分け
 
-1. **データ**（`src/generated/lists/stage/`）:
-   - `Character_2.ts` に 15 フィールド追加: [名前, スキル名, 攻撃, HP, 速度,
-     音量倍率, 索敵範囲, 再生（負数）, ""×7]。
-   - `Character_tree.ts` に 10 フィールド追加: [名前, x, y, 解放種別, 解放量,
-     進捗, **リンク**, ""×3]。リンク = **親レコードの 0 始まりオフセット**
-     （例: レコード 13 番目の親指定は 120 ではなく 110 のような値になる。
-     既存レコードのリンク値と親子関係を 2〜3 組実測してから決める）。
-     リンクに "m"+月 を入れると季節限定扱いで線が描かれない。
-   - 座標 (x, y) はツリー画面のノード配置そのもの。親ノードの近くで
-     既存ノードと重ならない空き場所を選ぶ（既存の間隔はおおよそ 100〜120 刻み）。
-   - 解放種別はゲーム側が評価できる既存の文字列（"Block damage" など）を再利用する。
-     新しい種別は評価側の実装が別途必要で、ユーザーの判断事項。
-   - スキル名は既存スキルを指すこと。スーパースキルはスキル番号（Skill_2 の並び順）
-     で SUPER_EFFECTS と対応するので、既存スキルの再利用なら自動で同じスーパーが付く。
-     新スキルを作る場合は Skill_2 追加＋SUPER_EFFECTS 同位置追加＋スキル自体の
-     実装が必要で、これもユーザーの判断事項（勝手に決めない）。
-2. **起動時上書きの罠**: Pen_All の初期化が作者専用枠（Crystal Gobo / Gem Cat）を
-   tree の決め打ち位置（item 231/241）へ書く。新キャラがその位置に来る場合は
-   書込先インデックスを後ろへずらす（レコード追加のたびに衝突を確認）。
-3. **特殊能力のフック**: 常時発動系（防御○○%など）はダメージ決済
-   （`Bullet_damage`/`Bomb_damage` へ Buff_effect[3]/[4] を掛ける箇所）の直前で
-   `G.Character_name` を見て係数を差し替えるのが既存の流儀。
-   エンジンの床仕様を確認する: 弾ダメージは最低 1 に切り上げ、爆発は床なし
-   （係数 0 で完全 0）。「100% 軽減」でも弾は 1 ずつ通ることを報告に書く。
-4. **コスチューム**: body / body+ / hand / banner の 4 種＋神話 ++（下記「コスチューム」）。
-   既存キャラの流用・変形は `tools/make_new_costumes.py` に処理を足す
-   （再生成で Pen_All 登録行とマニフェストを差し替える作りになっている）。
-   登録位置は Pen_All 内で流用元キャラの同種コスチュームの直後が既存の並び。
-   **banner は必須**（無いとツリー画面でキャラ詳細が出ない）— 詳細は
-   下記「バナー（キャラ詳細カード）」。
-5. **神話スキン**: `tools/make_mythic_skins.py` の CHARS と CHAR_SPECS に追加。
-   個別の描き下ろしは CHAR_EXTRAS（Cat/Gobo が前例）。この生成スクリプトは
-   開始時にマニフェストと ++ アセットを消してから作り直すので、途中で落ちると
-   マニフェストが消える。先に `make_new_costumes.py` を回して土台を復旧してから
-   再実行する。
-6. **テスト**: `tests/pen-newcontent.test.mjs` の型で、レコード内容・ツリー連結・
-   フックの発火を検証し、`package.json` の test チェーンへ組み込む。
+| ファイル | いつ読むか |
+|---|---|
+| [references/records.md](references/records.md) | リストへデータを追加・変更する前（レコード形式の正） |
+| [references/bullet-program.md](references/bullet-program.md) | 弾プログラムを書く・op を足すとき |
+| [references/naming-and-costumes.md](references/naming-and-costumes.md) | 名前を付ける/変える、コスチュームを登録するとき |
+| [references/constraints.md](references/constraints.md) | TS にロジックを書く前、新概念の設計前（制約表） |
+| [references/investigation-and-tools.md](references/investigation-and-tools.md) | 着手時の調査計画、sb3 を直接触るとき |
 
-## 武器追加の手順
+## 4. 不変原則
 
-調査で確定させるもの: `Item_list` のレコード形式、弾プログラム（Bullet_list）の
-文法、発射経路（Weapon_motion → Shot__c）、近接の Sword damage ハンドラ。
+1. **実測してから触る。** ただし再実測の前に TACT-AIM-BOT の構造化データ
+   （全51リストの意味スキーマ）を引く。食い違ったら実物を正にする
+   （→ investigation-and-tools.md）。
+2. **順序は データ → ロジックフック → コスチューム → テスト → sb3 再生成 → push。**
+3. **仕様の数値・デザインは作者が決める。** 未指定は仮置きとして実装し、
+   報告で「仮置き」と明示する。勝手に確定しない。
+4. **名前は完全一致、登録は2箇所、制約は表で確認**（→ naming-and-costumes.md /
+   constraints.md）。逸話ではなく規則として適用する。
+5. **クラウド申告は信用しない。** 新規の同期・判定は受信側クランプと整合チェックを
+   既定にする（→ constraints.md の信頼境界）。
+6. GitHub 書き込みは集約: 実装と検証を全部終えてから commit / push は各1回。
+   MOD 側の共有ノート（MYTHOLOGY_NOTES.md 等）に結果を残す。
 
+<<<<<<< HEAD
 1. **データ**:
    - `Item_list.ts` に 14 フィールド追加: [名前, 種別, idx2（重量系）, 価格,
      idx4, idx5（idx6=1 のときズーム）, スコープ旗 idx6, idx7, idx8,
@@ -121,9 +105,27 @@ MOD 用の追加を入れない。仕様の数値・デザイン判断はユー�
    * カードの中身は下記「ショップカード」参照（武器の絵ではなくテキストカード）。
 5. **テスト**: Weapon_name.itemNum（新武器）= 期待位置、弾プログラムの値、
    反動比、連鎖フックの発火/取消を検証する。
+=======
+## 5. 共通検証ゲート（Coding mode。全て通過して初めて push）
+>>>>>>> b99935b (スキル構造最適化: 親をルーター化し references/ へ分離、検証器 scripts/ を新設)
 
-## バナー（キャラ詳細カード）
+```sh
+# 0. 静的検証器（この repo の scripts/。データ整合はここで落とす）
+node <MOD-SKILLS>/scripts/check-records.mjs .
+node <MOD-SKILLS>/scripts/check-names.mjs .
+node <MOD-SKILLS>/scripts/check-bullet-program.mjs .
+node <MOD-SKILLS>/scripts/check-costumes.mjs . --require <追加した名前>
+# 1. ビルドとテスト（テストは dist/ を import するので tsc が先）
+npx tsc && npm test
+# 2. Pen_All（単一ファイル版 / 分割版 Pen_All/ 配下）を編集した場合のみ
+npm run detranspile:check-distilled   # 差分が意図した変更だけか
+# 3. sb3 再生成と往復（詳細と切り分けは tact-aim-sb3-round-trip）
+mkdir -p out && npm run detranspile:build-distilled
+python3 tools/validate_sb3.py out/*.sb3   # 0 issues
+bash tools/verify-distilled.sh            # BOOT TEST: PASS
+```
 
+<<<<<<< HEAD
 - ツリー画面でノードを選ぶと `Character_name + " banner"` のコスチュームが
   スタンプされる（Pen_All のツリー描画、Stamp 呼び出し）。名前が 1 文字でも
   ずれると詳細カードが無言で出ない。新キャラには必ず作る。
@@ -359,3 +361,12 @@ MOD 用の追加を入れない。仕様の数値・デザイン判断はユー�
   そのものを削る必要がある
 - クラウド変数は「☁ CLOUD1〜10」の 10 個（Scratch の上限ちょうど）。
   新しいクラウド変数は追加できない
+=======
+- tact CLI がある環境では 0〜3 を `tact verify` / `tact build` に寄せてよい
+  （順序は CLI 側に固定されている）。
+- 起動ダイジェストが変わるのはデータ追加では正常。ただし再基準化は
+  「新旧 G 全項目の比較で、差分が追加データ由来のリスト長と中身だけ」を
+  確認してから（手順は tact-aim-sb3-round-trip）。
+- 件数を直書きしている既存テストの期待値も新しい件数へ更新する。
+- push 前の一覧確認は `checklists/add-content-checklist.md`。
+>>>>>>> b99935b (スキル構造最適化: 親をルーター化し references/ へ分離、検証器 scripts/ を新設)

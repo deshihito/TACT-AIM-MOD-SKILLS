@@ -1,12 +1,14 @@
 ---
 name: tact-aim-sb3-round-trip
-description: TACT-AIM 系 MOD で再生成した sb3 を検証するときに使う。構造検証（validate_sb3）で異常0件を確認すること、起動ダイジェストの再基準化の全比較手順、TurboWarp IR エラーの切り分けと emitter 修正の適用先。コンテンツ追加の検証ゲートの一部。
+description: TACT-AIM 系 MOD で再生成した sb3 を検証するときに使う。構造検証（validate_sb3）で異常0件を確認すること、起動ダイジェストの再基準化の全比較手順、TurboWarp IR エラーの切り分け、スプライト持ち込み時の ID 空間衝突の切り分け。コンテンツ追加の検証ゲートの sb3 側。
 ---
 
 # TACT-AIM sb3 往復検証
 
-対象: `TACT-AIM-MYTHOLOGY` / `TACT-AIM-MOD`（TS → sb3 の detranspile を使う全 MOD）。
-コンテンツ追加のたびに回す検証ゲートのうち、sb3 側の部分。
+対象: MYTHOLOGY / MOD（TS → sb3 の detranspile を使う全 MOD）と、
+TurboWarp mode で sb3 を直接扱う場合。コンテンツ追加のたびに回す検証ゲートの
+うち sb3 側の部分。検証全体の順序は親スキル `tact-aim-add-content`。
+tact CLI がある環境では `tact verify` / `tact build` に寄せる。
 
 ## 再生成と構造検証（毎回必須）
 
@@ -27,9 +29,9 @@ bash tools/verify-distilled.sh            # BOOT TEST: PASS = 往復等価
   文の削除・挿入で出現順のキューがずれると、レポーターが文の位置に落ちる。
 - モニター表示ブロックは引数レポーターと分けて確認する。モニター側の破損は
   実行時 no-op で、起動テストも挙動も変わらない。
-- **ダイジェスト一致と起動テスト合格だけでは不十分。**
-  2026-11-22 の TurboWarp IR エラー（"argument_reporter_boolean"）は両方を
-  通過し、実機で初めて発覚した。構造検証はその再発防止として入った。
+- **ダイジェスト一致と起動テスト合格だけでは不十分。** スタックブロックを
+  名指しする IR エラーは両方を通過し、実機で初めて発覚したことがある。
+  構造検証はその再発防止として入った。
 
 ## 起動ダイジェストの再基準化
 
@@ -38,6 +40,8 @@ bash tools/verify-distilled.sh            # BOOT TEST: PASS = 往復等価
 1. 状態ダンプ（boot 15,000フレーム後の G 全項目: スカラー全量＋リストは
    長さ・全要素ハッシュ・先頭3件＋penLines/stamps/errors/threads）を新旧で取る。
    旧側は `git worktree add /tmp/oldbuild HEAD` + `npm ci` + `npx tsc`。
+   注意: ダンプ用スクリプトが未追跡ファイルにある場合、`git stash -u` は
+   それも退避する。再基準化の前後で作業ファイルの所在を確認する。
 2. diff が「追加データ由来のリスト長と中身」だけであることを確認する。
    スカラーや描画カウンタに差が出たら実装ミスを疑う
    （NPC のスタンプ増加など、説明できる描画差は内訳を計算して一致を確認する）。
@@ -52,6 +56,17 @@ bash tools/verify-distilled.sh            # BOOT TEST: PASS = 往復等価
 - 名指しされたスクリプト周辺の生成ブロックを見て、文の位置にレポーターが
   落ちていないか、直近の削除・挿入で対応がずれていないかを確認する。
 - 修正後は全テストと往復を回し直し、sb3 を再生成して構造検証を再実行してから渡す。
+
+## ブロックが表示されない / 開くと壊れて見える（ID 空間衝突の切り分け）
+
+- 他系統のビルドからスプライトやブロックを持ち込んだ直後の症状なら、第一候補は
+  **ファイル破損ではなく変数/リスト ID の不一致**（ID 空間衝突）。
+  Scratch は名前ではなく ID で参照するため、同名でも ID が別物を指すと
+  ブロックが表示されなかったり、同名変数が二重に作られたりする。
+- 切り分け順: ①対象 sb3 単体の構造検証が通るか ②参照 ID が持ち込み先の
+  変数/リスト ID と一致するか ③その後に構造破損を疑う。
+- 対処は tact CLI の `sprite check` / `sprite fix` に寄せる（詳細は親
+  references/investigation-and-tools.md）。
 
 ## 修正の適用先
 
