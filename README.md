@@ -1,7 +1,6 @@
 # TACT-AIM-MOD-SKILLS
 
-TACT-AIM 系 MOD（`TACT-AIM-MOD` / `TACT-AIM-MYTHOLOGY` など）にコンテンツを
-追加するための、エージェント向けスキル集です。
+TACT-AIM の MOD（`TACT-AIM-MOD`）にコンテンツを追加するための、エージェント向けスキル集です。
 
 2026-12-03 に構造最適化済み: 親スキルはルーター化し、詳細は references/ に
 分離、事故談は「規則 + 壊れ方 + 自動チェック」に変換、データ整合の確認は
@@ -9,7 +8,7 @@ TACT-AIM 系 MOD（`TACT-AIM-MOD` / `TACT-AIM-MYTHOLOGY` など）にコンテ�
 深掘りリサーチで全フィールド意味・語彙・フック型を実測し直し、新規スキル3本
 （弾 / バフ / Pen_All 拡張）と references/vocabularies.md を追加、既存記述の
 誤り（idx7〜12 の意味、Mine stamp の引数、Buff スロット等）を訂正しました。
-規則の出典は distilled のみ（MYTHOLOGY の実装は根拠に使わない）。
+規則の出典は distilled のみ。
 
 原作は uk-400 の Scratch 作品「TACT-AIM 16.8」（project 831274817）。
 蒸留版（原作の純粋な TS 移植）には MOD の追加を入れず、MOD 側レポで行うのが原則です。

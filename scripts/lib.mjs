@@ -2,7 +2,7 @@
 // Targets a MOD repo (Coding mode layout):
 //   src/generated/lists/stage/*.ts   (1 list per file, `const initial: SVal[] = [...]`)
 //   src/distilled/Pen_All.ts         (SList literals + costumes table)
-//   tools/mythology-costumes.json   (manifest, array of {name, ...})
+//   tools/costumes-manifest.json   (costume manifest, array of {name, ...}; optional)
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -58,7 +58,7 @@ export function penCostumes(penText) {
 }
 
 export function loadManifest(repo) {
-  const p = join(repo, 'tools/mythology-costumes.json');
+  const p = join(repo, 'tools/costumes-manifest.json');
   if (!existsSync(p)) return null;
   const d = JSON.parse(readFileSync(p, 'utf8'));
   return Array.isArray(d) ? d.map(e => e.name) : Object.keys(d);

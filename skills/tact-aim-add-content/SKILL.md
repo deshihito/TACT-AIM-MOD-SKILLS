@@ -1,12 +1,12 @@
 ---
 name: tact-aim-add-content
-description: TACT-AIM 系 MOD（TACT-AIM-MOD / TACT-AIM-MYTHOLOGY）へ新武器・新アイテム・新キャラ・新概念を追加するときのルーター。対象形態（TurboWarp sb3直接 / Coding TS）の判定、種類別スキルへの振り分け、共通の不変原則と検証ゲートだけを持つ。詳細手順は references/ と種類別スキルにある。
+description: TACT-AIM の MOD（TACT-AIM-MOD）へ新武器・新アイテム・新キャラ・新概念を追加するときのルーター。対象形態（TurboWarp sb3直接 / Coding TS）の判定、種類別スキルへの振り分け、共通の不変原則と検証ゲートだけを持つ。詳細手順は references/ と種類別スキルにある。
 ---
 
 # TACT-AIM 系 MOD へコンテンツを追加する（ルーター）
 
 このスキルは入口だけを持つ。詳細をここで再掲しない。
-対象: `deshihito/TACT-AIM-MYTHOLOGY`（本命）と `deshihito/TACT-AIM-MOD`。
+対象: `deshihito/TACT-AIM-MOD`。
 distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 
 ## 1. 形態（mode）を判定する
@@ -59,7 +59,7 @@ distilled（原作の純粋コピー）には MOD 用の追加を入れない。
 5. **クラウド申告は信用しない。** 新規の同期・判定は受信側クランプと整合チェックを
    既定にする（→ constraints.md の信頼境界）。
 6. GitHub 書き込みは集約: 実装と検証を全部終えてから commit / push は各1回。
-   MOD 側の共有ノート（MYTHOLOGY_NOTES.md 等）に結果を残す。
+   MOD 側の共有ノート（MOD_NOTES.md 等）に結果を残す。
 
 ## 5. 共通検証ゲート（Coding mode。全て通過して初めて push）
 

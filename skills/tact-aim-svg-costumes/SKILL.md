@@ -5,7 +5,7 @@ description: TACT-AIM 系 MOD の SVG イラスト（コスチューム）を作
 
 # TACT-AIM 系 MOD の SVG コスチュームの流儀
 
-対象は MYTHOLOGY / MOD の全コスチューム。見た目の判断は作者のもの。
+対象は MOD の全コスチューム。見た目の判断は作者のもの。
 作者の作風指示には即従い、却下された方向は繰り返さない。
 登録の規則（distilled は assets.ts のみ、MOD repo のマニフェストは別扱い、
 3系統、連続ブロック、必須セット）は naming-and-costumes.md が正で、

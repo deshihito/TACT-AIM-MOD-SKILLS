@@ -1,7 +1,7 @@
 # scripts — TACT-AIM MOD 静的検証器
 
 依存ゼロの Node ESM。Coding mode の MOD リポジトリ（`src/generated/lists/stage/*.ts` +
-`src/distilled/Pen_All.ts`（分割版は `Pen_All/` 配下も可） + `tools/mythology-costumes.json`）を対象に、
+`src/distilled/Pen_All.ts`（分割版は `Pen_All/` 配下も可）＋コスチュームマニフェスト（対象 repo にある場合））を対象に、
 スキル本文で「確認せよ」と書かれていたデータ整合を機械検査する。
 
 ```sh
@@ -32,7 +32,7 @@ node test-fixtures.mjs   # 検証器自体の自己テスト（正常系0件 / �
 - check-bullet-program の「最終 op の引数不足」は、レコード末尾で打ち切られる
   既存プログラムがあるため警告に留める（実データの Other kill が該当）。
 
-## 実データでの既知の検出（2026-12-03、TACT-AIM-MYTHOLOGY）
+## 実データでの既知の検出（2026-12-03、MOD repo 実データ）
 
 - check-records: **エラー1件** — Buff 位置32で表が「知覚上昇」、Buff_name が
   「視野アップ」で、表側に「視野アップ」のレコードが無い（既存データの不整合。

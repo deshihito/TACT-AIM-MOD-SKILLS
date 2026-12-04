@@ -5,7 +5,7 @@ description: TACT-AIM 系 MOD で再生成した sb3 を検証するときに使
 
 # TACT-AIM sb3 往復検証
 
-対象: MYTHOLOGY / MOD（TS → sb3 の detranspile を使う全 MOD）と、
+対象: MOD（TS → sb3 の detranspile を使う MOD）と、
 TurboWarp mode で sb3 を直接扱う場合。コンテンツ追加のたびに回す検証ゲートの
 うち sb3 側の部分。検証全体の順序は親スキル `tact-aim-add-content`。
 tact CLI がある環境では `tact verify` / `tact build` に寄せる。
