@@ -77,14 +77,7 @@ description: TACT-AIM 系 MOD へ新しいキャラクターを追加すると�
 - 帯の色はそのキャラのテーマ色（SVG 内の図形側）。
 - 二つ名とフレーバー文はユーザー向けコピー。起案は仮置きとして報告で明示する。
 
-## 6. 神話スキン（MOD repo 側の仕組み）
-
-- 生成スクリプト（`tools/make_mythic_skins.py` の CHARS / CHAR_SPECS /
-  CHAR_EXTRAS）は対象 MOD repo 固有の道具で、distilled には無い。
-  使う場合は対象 repo の実物を確認してからにする。
-- 描き下ろしの流儀は tact-aim-svg-costumes: 金色統一ではなく1体ずつ個別コンセプト。
-
-## 7. テスト
+## 6. テスト
 
 - 静的検証: `check-records` / `check-costumes --require "<名前> banner"` 等。
 - 挙動テスト: `tests/pen-newcontent.test.mjs` の型で、レコード内容・ツリー連結・

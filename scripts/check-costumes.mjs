@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-costumes: two-place registration (Pen_All costumes vs mythology-costumes.json manifest),
+// check-costumes: two-place registration (Pen_All costumes vs costumes-manifest.json manifest),
 // "*" shop contiguous block, and required costume sets.
 // Usage: node check-costumes.mjs <mod-repo> [--require Name1,Name2,...]
 //   Without --require, missing derived costumes (:name / ^name / banner) are warnings

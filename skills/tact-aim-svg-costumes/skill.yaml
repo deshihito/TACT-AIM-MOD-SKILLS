@@ -1,5 +1,5 @@
 name: tact_aim_svg_costumes
 title: SVG costume style for TACT-AIM MODs
-description: How to draw and register SVG costumes for TACT-AIM-MYTHOLOGY/MOD: face orientation, original palette, same canvas/rotation center, registration (assets.ts in distilled; MOD-repo manifest separately), and preview checks.
+description: How to draw and register SVG costumes for TACT-AIM-MOD: face orientation, original palette, same canvas/rotation center, registration (assets.ts in distilled; MOD-repo manifest separately), and preview checks.
 category: Work and knowledge
 include_in_prompt: false

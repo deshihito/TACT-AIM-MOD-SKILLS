@@ -65,8 +65,8 @@ MOD repo 固有の仕組み（マニフェスト等）はその旨を明記し�
 
 ### MOD repo 側の仕組み（編集先 repo の事情。distilled の規則ではない）
 
-- MYTHOLOGY 等の MOD repo では `tools/mythology-costumes.json`（マニフェスト）が
-  detranspile フックで sb3 へ資産を注入する。対象 repo にマニフェストがある
+- MOD repo に `tools/costumes-manifest.json`（マニフェスト）がある場合は、それが
+  detranspile フックで sb3 へ資産を注入する。マニフェストがある
   場合はそちらの規則（`"after"` アンカー等）にも従う。check-costumes は
   マニフェスト ↔ Pen_All の一致を検査する。
 - 生成スクリプト（make_new_costumes.py 等）も MOD repo 固有。使う場合は
